@@ -1,0 +1,33 @@
+---
+/**
+ * Retrato de marca para la cabecera: recorte cuadrado del rostro
+ * (public/opere/Julio1-avatar.webp, derivado de Julio1.webp). El tamaño lo marca CSS.
+ */
+interface Props {
+  size?: number;
+}
+const { size = 48 } = Astro.props;
+---
+<span class="avatar" style={`--s:${size}px`}>
+  <img src="/opere/Julio1-avatar.webp" alt="" width="240" height="240" decoding="async" />
+</span>
+
+<style>
+  .avatar {
+    display: block;
+    flex: none;
+    width: var(--s);
+    height: var(--s);
+    padding: 3px;
+    border: 1px solid var(--color-gold);
+    background: var(--color-bg-deep);
+    transition: border-color 0.35s var(--ease-out);
+  }
+  .avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.22) contrast(1.04);
+  }
+</style>

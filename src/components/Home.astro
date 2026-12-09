@@ -1,0 +1,20 @@
+---
+/**
+ * Atelier breve: presentación, especialidades, cifras e invitación.
+ * Encargos, inscripciones y datos de contacto tienen su propia página.
+ */
+import Hero from './Hero.astro';
+import Specialities from './Specialities.astro';
+import Stats from './Stats.astro';
+import ClosingCta from './ClosingCta.astro';
+import type { Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<Hero lang={lang} />
+<Specialities lang={lang} />
+<Stats lang={lang} />
+<ClosingCta lang={lang} />

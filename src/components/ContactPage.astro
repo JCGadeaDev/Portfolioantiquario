@@ -1,0 +1,285 @@
+---
+import Icon from './Icon.astro';
+import PageIntro from './PageIntro.astro';
+import { content, site, mailto, slugify, type Lang } from '../i18n/content';
+import { composeBody, composeLinks } from '../scripts/compose';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang].contactPage;
+const subject = t.subject;
+const l = t.labels;
+const f = t.form;
+const services = content[lang].services.items.map((item) => item.title);
+// Enlaces válidos aun sin JavaScript; el script los actualiza con lo escrito.
+const links = composeLinks(site.email, subject, composeBody({ message: '', name: '', phone: '', ...f }));
+
+const channels = [
+  { icon: 'smartphone' as const, label: l.mobile, value: site.mobile.display, href: site.mobile.href },
+  { icon: 'phone' as const, label: l.landline, value: site.landline.display, href: site.landline.href },
+  { icon: 'mail' as const, label: l.email, value: site.email, href: mailto(subject) },
+  { icon: 'mail-certified' as const, label: l.pec, value: site.pec, href: `mailto:${site.pec}`, tag: l.pec },
+];
+const profiles = site.social.filter((s) => s.href);
+// El correo, si no cabe, se parte antes de la arroba.
+const breakAtSign = (value: string) => value.replace('@', '<wbr>@');
+---
+<PageIntro title={t.title} lead={t.lead} />
+
+<div class="container layout">
+  <section class="card" aria-labelledby="channels-title" data-reveal>
+    <h2 class="display sub" id="channels-title">{t.channelsTitle}</h2>
+    <dl>
+      {channels.map((c) => (
+        <div class="row" data-reveal="fade" data-rule>
+          <dt title={c.label}>
+            <Icon name={c.icon} />
+            {c.tag && <span class="label tag" aria-hidden="true">{c.tag}</span>}
+            <span class="sr-only">{c.label}</span>
+          </dt>
+          <dd>
+            <a class="value" href={c.href} set:html={breakAtSign(c.value)} />
+            <button
+              type="button"
+              class="act"
+              data-copy={c.value}
+              data-copied={t.copied}
+              aria-label={`${t.copy}: ${c.label}`}
+              title={t.copy}
+              hidden
+            >
+              <Icon name="copy" class="i-copy" />
+              <Icon name="check" class="i-check" />
+              <span class="tip label" aria-hidden="true">{t.copied}</span>
+            </button>
+          </dd>
+        </div>
+      ))}
+      <div class="row">
+        <dt title={l.address}>
+          <Icon name="pin" />
+          <span class="sr-only">{l.address}</span>
+        </dt>
+        <dd>
+          {/* El número no se queda solo en una línea */}
+          <span class="value">{site.address.map((line) => <span>{line.replace(/ (\d+)$/, ' $1')}</span>)}</span>
+          <a class="act" href={site.mapHref} target="_blank" rel="noopener" aria-label={l.map} title={l.map}>
+            <Icon name="map" />
+          </a>
+        </dd>
+      </div>
+    </dl>
+    <p class="sr-only" role="status" data-copy-status></p>
+    {profiles.length > 0 && (
+      <ul class="profiles">
+        {profiles.map((s) => (
+          <li>
+            <a class="act" href={s.href} target="_blank" rel="me noopener" aria-label={s.label} title={s.label}>
+              <Icon name={s.icon} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <section class="request" id="richiesta" aria-labelledby="request-title">
+    <h2 class="display sub" id="request-title">{f.title}</h2>
+
+    <form
+      data-request
+      data-to={site.email}
+      data-subject={subject}
+      data-template={f.template}
+      data-photos={f.photos}
+      data-phone-prefix={f.phonePrefix}
+      data-app-hint={f.appHint}
+      data-copied={f.copied}
+      data-failed={f.copyFailed}
+    >
+      <label class="field">
+        <span class="label">{f.service}</span>
+        <span class="select">
+          <select name="servizio">
+            <option value="">{subject}</option>
+            {services.map((s) => <option value={slugify(s)}>{s}</option>)}
+          </select>
+        </span>
+      </label>
+      <div class="pair">
+        <label class="field">
+          <span class="label">{f.name}</span>
+          <input type="text" name="nome" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span class="label">{f.phone}</span>
+          <input type="tel" name="telefono" autocomplete="tel" />
+        </label>
+      </div>
+      <div class="field">
+        <label class="label" for="messaggio">{f.message}</label>
+        <textarea id="messaggio" name="messaggio" rows="6" aria-describedby="messaggio-hint"></textarea>
+        <p class="hint" id="messaggio-hint">{f.hint}</p>
+      </div>
+
+      <fieldset>
+        <legend class="label">{f.send}</legend>
+        <div class="send">
+          <a class="btn btn--gold" data-send="gmail" href={links.gmail} target="_blank" rel="noopener" aria-label={f.gmailFull} title={f.gmailFull}><Icon name="gmail" />{f.gmail}</a>
+          <a class="btn btn--line" data-send="outlook" href={links.outlook} target="_blank" rel="noopener" aria-label={f.outlookFull} title={f.outlookFull}><Icon name="outlook" />{f.outlook}</a>
+          <a class="btn btn--line" data-send="app" href={links.app} aria-label={f.appFull} title={f.appFull}><Icon name="mail" />{f.app}</a>
+          <button type="button" class="btn btn--line" data-send-copy aria-label={f.copyFull} title={f.copyFull} hidden><Icon name="copy" />{f.copyText}</button>
+        </div>
+      </fieldset>
+      <p class="status" role="status" data-status></p>
+      <p class="note">{f.note}</p>
+    </form>
+  </section>
+</div>
+
+<style>
+  .layout {
+    display: grid;
+    gap: clamp(64px, 7vw, 112px);
+    align-items: start;
+    padding-block: clamp(72px, 8vw, 128px);
+  }
+  .sub { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.15; }
+
+  .card {
+    position: relative;
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid var(--line-soft);
+    background: linear-gradient(180deg, var(--color-card-base) 0%, var(--color-bg-deep) 100%);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 32px;
+    width: 60px; height: 2px;
+    background: var(--color-gold);
+  }
+  dl { margin: 24px 0 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding-block: 18px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .row:last-child { padding-bottom: 0; }
+  dt { display: grid; justify-items: center; gap: 4px; color: var(--color-gold); }
+  dt :global(svg) { width: 24px; height: 24px; }
+  .tag { letter-spacing: 0.08em; line-height: 1; }
+  .profiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line-soft); list-style: none; }
+  dd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.45;
+    color: var(--color-cream-strong);
+    font-variant-numeric: lining-nums;
+  }
+  .value { display: grid; min-width: 0; overflow-wrap: anywhere; }
+  /* El margen negativo compensa el relleno: la zona pulsable llega a 44 px sin mover nada */
+  a.value { display: block; padding-block: 8px; margin-block: -8px; color: inherit; transition: color 0.3s var(--ease-out); }
+  a.value:hover { color: var(--color-gold-bright); }
+
+  /* Botones de icono: copiar y abrir el mapa */
+  .act {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--color-gold);
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  }
+  .act:hover { background: var(--gold-wash); border-color: var(--color-gold-bright); color: var(--color-gold-bright); }
+  .act[hidden] { display: none; }
+  .act :global(svg) { grid-area: 1 / 1; width: 20px; height: 20px; transition: opacity 0.2s var(--ease-out), scale 0.35s var(--ease-out); }
+  .act :global(.i-check) { opacity: 0; scale: 0.4; }
+  .act.is-copied { background: var(--gold-wash); border-color: var(--color-gold-bright); }
+  .act.is-copied :global(.i-copy) { opacity: 0; scale: 0.4; }
+  .act.is-copied :global(.i-check) { opacity: 1; scale: 1; }
+  .tip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    padding: 6px 10px;
+    background: var(--color-gold);
+    color: var(--color-bg-deep);
+    opacity: 0;
+    translate: 0 4px;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease-out), translate 0.35s var(--ease-out);
+  }
+  .act.is-copied .tip { opacity: 1; translate: 0 0; }
+
+  /* ---- Formulario de petición ---- */
+  .request { scroll-margin-top: 40px; }
+  form { display: grid; gap: 28px; max-width: 40rem; margin-top: 40px; }
+  .field { display: grid; gap: 10px; }
+  .field .label, legend { color: var(--color-gold); }
+  .pair { display: grid; gap: 28px; }
+  input, select, textarea {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--color-bg-deep);
+    color: var(--color-cream-strong);
+    font: inherit;
+    line-height: 1.5;
+    transition: border-color 0.3s var(--ease-out);
+  }
+  input:hover, select:hover, textarea:hover { border-color: var(--color-gold); }
+  textarea { min-height: 180px; resize: vertical; }
+  select { appearance: none; padding-right: 52px; cursor: pointer; }
+  option { background: var(--color-bg-deep); }
+  .select { position: relative; display: block; }
+  .select::after {
+    content: "";
+    position: absolute;
+    right: 22px; top: 50%;
+    width: 9px; height: 9px;
+    border-right: 1px solid var(--color-gold);
+    border-bottom: 1px solid var(--color-gold);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .hint, .note { font-style: italic; color: var(--color-cream-soft); }
+  fieldset { margin: 0; padding: 28px 0 0; border: 0; border-top: 1px solid var(--line); }
+  legend { float: left; width: 100%; margin-bottom: 20px; padding: 0; }
+  .send { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .send .btn { gap: 10px; padding: 0 12px; }
+  .send .btn:hover :global(svg) { transform: none; }
+  .send .btn[hidden] { display: none; }
+  .status:empty { display: none; }
+  .status { color: var(--color-gold-bright); }
+
+  @media (min-width: 640px) {
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 519px) {
+    .row { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+    dd { gap: 10px; font-size: 1.1875rem; }
+    .act { width: 44px; height: 44px; }
+  }
+  @media (min-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); }
+  }
+</style>

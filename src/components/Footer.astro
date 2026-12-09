@@ -1,0 +1,105 @@
+---
+import Medallion from './Medallion.astro';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { content, routes, site, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang];
+const pages = t.nav.filter((item) => item.page !== 'home');
+---
+<footer class="site-footer">
+  <div class="container bar">
+    <div class="copy">
+      <Medallion size={72} />
+      <div class="about">
+        <p>{t.footer.copy}<br />{t.footer.rights}</p>
+        <SocialLinks lang={lang} />
+      </div>
+    </div>
+
+    <nav class="links label" aria-label={t.ui.footerNav}>
+      {pages.map((item) => <a href={routes[lang][item.page]}>{item.label}</a>)}
+      <a class="ext" href={site.cv} download aria-label={t.ui.cvFull} title={t.ui.cvFull}>
+        {t.ui.cvFooter}<Icon name="download" />
+      </a>
+      <a class="top" href="#main" aria-label={t.ui.backToTop}>
+        <Icon name="arrow-up" />
+      </a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-bg-deep);
+    border-top: 1px solid var(--line-soft);
+  }
+  .bar {
+    display: grid;
+    gap: 28px;
+    padding-block: 36px;
+  }
+  .copy {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--color-cream-soft);
+  }
+  .about { display: grid; gap: 14px; justify-items: start; }
+  .about p { margin: 0; }
+  .links {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: 4px 36px;
+    padding-right: 60px;
+    letter-spacing: 0.16em;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 12px;
+    color: var(--color-cream-soft);
+    text-decoration: none;
+    transition: color 0.3s var(--ease-out);
+  }
+  .links a:hover { color: var(--color-gold-bright); }
+  .links .ext { color: var(--color-gold); }
+  .links .ext :global(svg) { width: 16px; height: 16px; transition: transform 0.35s var(--ease-out); }
+  .links .ext:hover :global(svg) { transform: translateY(2px); }
+  .top {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0 !important;
+    border: 1px solid var(--line);
+    color: var(--color-gold) !important;
+    transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), transform 0.35s var(--ease-out);
+  }
+  .top :global(svg) { width: 20px; height: 20px; }
+  .top:hover { background: var(--gold-wash); border-color: var(--color-gold); transform: translateY(-3px); }
+
+  @media (min-width: 1100px) {
+    .bar { grid-template-columns: 1fr auto; align-items: center; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px 28px;
+      padding-right: 0;
+    }
+    .top { position: static; }
+  }
+</style>

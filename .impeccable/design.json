@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-30T00:00:00Z",
+  "title": "Design System: Paniagua Marini",
+  "extensions": {
+    "colorMeta": {
+      "oxblood": { "role": "primary", "displayName": "Oxblood", "canonical": "#560003", "tonalRamp": ["#1A0001", "#280002", "#330002", "#4D0003", "#560003", "#6E0608", "#820A0A", "#AD1818"] },
+      "oxblood-deep": { "role": "neutral", "displayName": "Deep Oxblood", "canonical": "#330002", "tonalRamp": ["#120001", "#1A0001", "#220001", "#330002", "#4D0003", "#560003", "#6E0608", "#820A0A"] },
+      "card-base": { "role": "neutral", "displayName": "Card Base", "canonical": "#4D0003", "tonalRamp": ["#1A0001", "#280002", "#330002", "#4D0003", "#560003", "#6E0608", "#820A0A", "#980F0F"] },
+      "card-top": { "role": "neutral", "displayName": "Card Top", "canonical": "#6E0608", "tonalRamp": ["#330002", "#4D0003", "#560003", "#6E0608", "#820A0A", "#980F0F", "#AD1818", "#C94040"] },
+      "hero-mid": { "role": "secondary", "displayName": "Hero Mid", "canonical": "#820A0A", "tonalRamp": ["#330002", "#4D0003", "#6E0608", "#820A0A", "#980F0F", "#AD1818", "#C94040", "#E07A7A"] },
+      "hero-top": { "role": "secondary", "displayName": "Hero Top", "canonical": "#980F0F", "tonalRamp": ["#4D0003", "#6E0608", "#820A0A", "#980F0F", "#AD1818", "#C94040", "#E07A7A", "#F0B5B5"] },
+      "gold": { "role": "tertiary", "displayName": "Gold", "canonical": "#C9A961", "tonalRamp": ["#3D3217", "#5E4C22", "#86702F", "#A98D45", "#C9A961", "#D9BE80", "#E4C97A", "#F1E3BC"] },
+      "gold-bright": { "role": "tertiary", "displayName": "Gold Bright", "canonical": "#E4C97A", "tonalRamp": ["#5E4C22", "#86702F", "#A98D45", "#C9A961", "#E4C97A", "#EBD79A", "#F1E3BC", "#F8F0DC"] },
+      "cream": { "role": "neutral", "displayName": "Cream", "canonical": "#F0E8D4", "tonalRamp": ["#4A4638", "#6E6856", "#948D77", "#B8B099", "#D4CBB5", "#F0E8D4", "#F5F2E9", "#FBFAF5"] },
+      "cream-strong": { "role": "neutral", "displayName": "Cream Strong", "canonical": "#F5F2E9", "tonalRamp": ["#4A4638", "#6E6856", "#948D77", "#B8B099", "#D4CBB5", "#F0E8D4", "#F5F2E9", "#FBFAF5"] },
+      "cream-soft": { "role": "neutral", "displayName": "Cream Soft", "canonical": "#D4CBB5", "tonalRamp": ["#3A372C", "#5A5546", "#7E7863", "#A59E88", "#D4CBB5", "#E2DAC6", "#F0E8D4", "#F8F4E8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Stacked hero name only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles with one italic gold accent word; stat values." },
+      "title": { "displayName": "Title", "purpose": "Speciality card titles." },
+      "lead": { "displayName": "Lead", "purpose": "Italic voice for intros and tagline." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs, 20px floor." },
+      "label": { "displayName": "Label", "purpose": "Caps tracked links, captions, buttons; 14px floor." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Single easing for every transition and entrance." },
+      { "name": "reveal", "value": "opacity 0.9s, translate 1.1s, 24px rise, 110ms stagger", "purpose": "IntersectionObserver scroll reveals." },
+      { "name": "hero-load", "value": "rise 1s / line 1.15s / frame 1.3s / photo 1.8s", "purpose": "Single hero load choreography." }
+    ],
+    "breakpoints": [
+      { "name": "cards-2up", "value": "700px" },
+      { "name": "desktop", "value": "900px" },
+      { "name": "contact-2col", "value": "960px" },
+      { "name": "header-lg", "value": "1100px" },
+      { "name": "cards-4up", "value": "1180px" },
+      { "name": "header-xl", "value": "1280px" },
+      { "name": "header-2xl", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Primary action: gold fill, deep oxblood caps.",
+      "html": "<a class=\"ds-btn-gold\" href=\"#\">Richiedi un parere</a>",
+      "css": ".ds-btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 30px;border:1px solid var(--color-gold,#C9A961);background:var(--color-gold,#C9A961);color:var(--color-bg-deep,#330002);font:500 14px/1.2 'Inter Variable',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background-color .35s cubic-bezier(.16,1,.3,1),border-color .35s cubic-bezier(.16,1,.3,1)} .ds-btn-gold:hover{background:var(--color-gold-bright,#E4C97A);border-color:var(--color-gold-bright,#E4C97A)} .ds-btn-gold:focus-visible{outline:2px solid #E4C97A;outline-offset:4px}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action: transparent with gold hairline.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Visita le opere</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:1px solid #C9A961;background:transparent;color:#C9A961;font:500 14px/1.2 'Inter Variable',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:all .35s cubic-bezier(.16,1,.3,1)} .ds-btn-line:hover{background:color-mix(in oklab,#C9A961 12%,transparent);border-color:#E4C97A;color:#E4C97A} .ds-btn-line:focus-visible{outline:2px solid #E4C97A;outline-offset:4px}"
+    },
+    {
+      "name": "Speciality Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Gradient card with gold numeral and a corner tick that grows on hover.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-num\">01</span><h3 class=\"ds-title\">Dipinti antichi</h3><p class=\"ds-text\">Perizia e attribuzione.</p></article>",
+      "css": ".ds-card{position:relative;padding:40px 36px 36px;border:1px solid color-mix(in oklab,#C9A961 18%,transparent);background:linear-gradient(180deg,#6E0608,#4D0003);color:#F0E8D4;max-width:300px;transition:border-color .45s,transform .6s cubic-bezier(.16,1,.3,1)} .ds-card::before,.ds-card::after{content:'';position:absolute;top:-1px;left:-1px;background:#C9A961;transform-origin:top left;transition:transform .6s cubic-bezier(.16,1,.3,1)} .ds-card::before{width:64px;height:1px;transform:scaleX(.5)} .ds-card::after{width:1px;height:64px;transform:scaleY(.5)} .ds-card:hover{border-color:color-mix(in oklab,#C9A961 34%,transparent);transform:translateY(-4px)} .ds-card:hover::before{transform:scaleX(1)} .ds-card:hover::after{transform:scaleY(1)} .ds-num{display:block;font:48px/1 Gloock,serif;font-style:italic;color:#C9A961;margin-bottom:28px} .ds-title{font:28px/1.12 Gloock,serif;color:#F5F2E9;margin:0 0 18px} .ds-text{font:20px/1.55 'Cormorant Garamond Variable',Georgia,serif;margin:0}"
+    },
+    {
+      "name": "Stat",
+      "kind": "custom",
+      "refersTo": "stat-value",
+      "description": "Gold Gloock numeral over cream-soft caps label, hairline-divided band cell.",
+      "html": "<div class=\"ds-stat\"><span class=\"ds-val\">20</span><span class=\"ds-cap\">Anni di studio</span></div>",
+      "css": ".ds-stat{display:grid;justify-items:center;gap:14px;padding:44px 16px;border-block:1px solid color-mix(in oklab,#C9A961 18%,transparent);background:linear-gradient(180deg,#4D0003,#330002)} .ds-val{font:80px/1 Gloock,serif;color:#C9A961;font-variant-numeric:lining-nums tabular-nums} .ds-cap{font:500 14px/1.4 'Inter Variable',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#D4CBB5}"
+    },
+    {
+      "name": "Framed Portrait",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Nested hairline frames with corner brackets and dots.",
+      "html": "<figure class=\"ds-frame\"><span class=\"ds-c tl\"></span><span class=\"ds-c br\"></span><div class=\"ds-photo\"></div></figure>",
+      "css": ".ds-frame{position:relative;width:260px;aspect-ratio:.72;margin:0;padding:8% 8.4% 0;color:#C9A961} .ds-frame::before{content:'';position:absolute;inset:2.6%;border:1px solid color-mix(in oklab,#C9A961 34%,transparent)} .ds-frame::after{content:'';position:absolute;inset:5.1%;border:1px solid color-mix(in oklab,#C9A961 34%,transparent)} .ds-photo{height:82%;background:#330002;position:relative} .ds-c{position:absolute;width:9%;aspect-ratio:1.02;max-width:44px} .ds-c::after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:#C9A961} .tl{top:0;left:0;border-top:1px solid;border-left:1px solid} .tl::after{top:3px;left:3px} .br{bottom:0;right:0;border-bottom:1px solid;border-right:1px solid} .br::after{bottom:3px;right:3px}"
+    },
+    {
+      "name": "Contact Row",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Icon-led row on the Contatti page: gold icon and caps label over a cream value, divided by hairlines.",
+      "html": "<div class=\"ds-row\"><dt class=\"ds-dt\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>Studio</dt><dd class=\"ds-dd\">Via Margutta, Roma</dd></div>",
+      "css": ".ds-row{display:grid;gap:10px;padding-block:26px;border-bottom:1px solid color-mix(in oklab,#C9A961 18%,transparent)} .ds-dt{display:flex;align-items:center;gap:12px;color:#C9A961;font:500 14px/1.4 'Inter Variable',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0} .ds-dd{margin:0;padding-left:32px;font:21px/1.45 'Cormorant Garamond Variable',Georgia,serif;color:#F5F2E9}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Oxblood Reading Room",
+    "overview": "One expert, one signature, one clear action. The page is a drenched oxblood ground lit from the hero, with gold used only as hairline, numeral, italic accent word and primary button. Type is very large Didone display against quiet cream; every label is sized to be read at a glance. The system is recognisable with all copy removed: nested gold frames, corner ticks, divided bands.",
+    "keyCharacteristics": [
+      "Oxblood ground with deeper wells (#330002) and a lit hero radial (hero-top to hero-mid).",
+      "Gold as rule, numeral, accent word, primary action. Nothing else is gold.",
+      "Gloock roman headings with one italic gold accent word each.",
+      "1px hairline frames, corner brackets with dots, corner ticks.",
+      "Square corners everywhere; flat tonal gradients instead of shadows.",
+      "One icon family, one hero load choreography, reveals that respect reduced motion."
+    ],
+    "rules": [
+      { "name": "The Gold Is Earned Rule", "body": "Gold marks a rule, a numeral, one italic accent word, an icon or the primary action. Never body text, never a large fill beyond the button.", "section": "colors" },
+      { "name": "The Owner's Palette Rule", "body": "Add no colour. New depth comes from existing stops or color-mix of gold.", "section": "colors" },
+      { "name": "The Floor Rule", "body": "Labels never under 14px, body never under 20px; legibility beat the reference's small caps.", "section": "typography" },
+      { "name": "The One Accent Word Rule", "body": "Each heading carries at most one italic gold word.", "section": "typography" },
+      { "name": "The Flat Hairline Rule", "body": "Separate surfaces with a gold hairline or a tonal step, never a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every surface square with 1px gold hairlines (line or line-soft).",
+      "Do use gold only for rules, numerals, one accent word per heading, icons and the primary button.",
+      "Do keep labels at 14px or larger and body at 20px or larger.",
+      "Do use Gloock for headings, Cormorant for voice, Inter caps for labels and controls.",
+      "Do build new depth from existing palette stops and color-mix of gold.",
+      "Do gate all motion behind prefers-reduced-motion and keep content visible without JS."
+    ],
+    "donts": [
+      "Don't add box-shadows, rounded corners or new hues.",
+      "Don't use cream paper or small grey type (the generic heritage-luxury look this world refuses).",
+      "Don't introduce a second icon family or decorative glyphs.",
+      "Don't treat the italic Gloock accent as a true italic; it is synthesised, so keep it to display sizes.",
+      "Don't copy the build's defects (below) into new surfaces."
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+---
+/**
+ * Iconos de la librería Tabler (MIT), vía @iconify-json/tabler.
+ * Se incrustan como SVG al compilar: no añaden JavaScript al navegador.
+ * Para sumar uno, añade su nombre de Tabler en la tabla de abajo.
+ */
+import tabler from '@iconify-json/tabler/icons.json';
+
+const names = {
+  'arrow-right': 'arrow-right',
+  'arrow-up': 'arrow-up',
+  mail: 'mail',
+  'mail-certified': 'mail-check',
+  phone: 'phone',
+  smartphone: 'device-mobile',
+  pin: 'map-pin',
+  map: 'map',
+  download: 'download',
+  copy: 'copy',
+  check: 'check',
+  scales: 'scale',
+  gem: 'diamond',
+  search: 'search',
+  archive: 'archive',
+  gmail: 'brand-gmail',
+  // Tabler no tiene el logotipo de Outlook: se usa el de Microsoft Windows.
+  outlook: 'brand-windows',
+  linkedin: 'brand-linkedin',
+  instagram: 'brand-instagram',
+  facebook: 'brand-facebook',
+} as const;
+
+interface Props {
+  name: keyof typeof names;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const icons: Record<string, { body: string }> = tabler.icons;
+// El grosor del trazo lo decide el <svg> (1.5 por defecto), no cada icono.
+const body = icons[names[name]].body.replace(/ stroke-width="[^"]*"/g, '');
+---
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={body}
+/>

@@ -1,0 +1,149 @@
+---
+import PageIntro from './PageIntro.astro';
+import Timeline from './Timeline.astro';
+import ClosingCta from './ClosingCta.astro';
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang].about;
+---
+<PageIntro title={t.title} lead={t.lead}>
+  <figure slot="media" class="portrait" data-intro>
+   <div class="zoom">
+    <img
+      src="/opere/Julio1.webp"
+      alt={t.portraitAlt}
+      width="1179"
+      height="1489"
+      fetchpriority="high"
+      decoding="async"
+    />
+   </div>
+  </figure>
+</PageIntro>
+
+<Timeline id="percorso" title={t.careerTitle} items={t.career} />
+<Timeline id="formazione" title={t.studyTitle} items={t.study} />
+
+<section class="registers" aria-labelledby="registers-title">
+  <div class="container">
+    <h2 class="display h2" id="registers-title" data-reveal>
+      {t.registersTitle.before}<span class="accent">{t.registersTitle.accent}</span>{t.registersTitle.after}
+    </h2>
+    <ul>
+      {t.registers.map((r) => (
+        <li data-reveal data-rule>
+          <p class="label year">{r.year}</p>
+          <div class="what">
+            <h3 class="display body-name">{r.body}</h3>
+            <p>{r.detail}</p>
+          </div>
+          {r.number && (
+            <p class="display number">
+              <span class="prefix">{t.numberPrefix}</span> {r.number}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="languages" aria-labelledby="languages-title">
+  <div class="container">
+    <h2 class="display h2" id="languages-title" data-reveal>
+      {t.languagesTitle.before}<span class="accent">{t.languagesTitle.accent}</span>{t.languagesTitle.after}
+    </h2>
+    <dl>
+      {t.languages.map((l, i) => (
+        <div data-reveal style={`--i:${i}`}>
+          <dt class="display">{l.name}</dt>
+          <dd>{l.level}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<ClosingCta lang={lang} />
+
+<style>
+  /* Retrato de busto, con el doble filete de la casa */
+  .portrait {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 440px);
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+  }
+  .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+  }
+  .zoom { overflow: hidden; }
+  .portrait img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: sepia(0.22) contrast(1.04);
+  }
+  @media (min-width: 900px) {
+    .portrait { justify-self: end; }
+  }
+
+  /* ---- Albos ---- */
+  .registers {
+    margin-top: clamp(80px, 9vw, 144px);
+    padding-block: clamp(80px, 9vw, 128px);
+    border-block: 1px solid var(--line-soft);
+    background: linear-gradient(180deg, var(--color-card-base) 0%, var(--color-bg-deep) 100%);
+  }
+  .registers ul { list-style: none; margin: 48px 0 0; padding: 0; }
+  .registers li {
+    display: grid;
+    gap: 10px;
+    padding-block: 32px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .year { color: var(--color-gold); }
+  .body-name { font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; margin-bottom: 6px; }
+  .what p { max-width: 60ch; }
+  .number {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--color-gold);
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+  }
+  .prefix { font-size: 1.25rem; font-style: italic; }
+
+  /* ---- Idiomas ---- */
+  .languages { padding-block: clamp(80px, 9vw, 128px); }
+  .languages dl { display: grid; margin: 48px 0 0; border-block: 1px solid var(--line-soft); }
+  .languages dl div { padding: 32px 0; }
+  .languages dl div + div { border-top: 1px solid var(--line-soft); }
+  .languages dt { font-size: 1.75rem; line-height: 1.2; margin-bottom: 8px; }
+  .languages dd { margin: 0; color: var(--color-cream-soft); }
+
+  @media (min-width: 800px) {
+    .registers li {
+      grid-template-columns: 9rem minmax(0, 1fr) auto;
+      gap: 32px;
+      align-items: baseline;
+    }
+    .number { justify-self: end; align-self: center; }
+    .languages dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .languages dl div { padding: 40px 32px; }
+    .languages dl div:first-child { padding-left: 0; }
+    .languages dl div + div { border-top: 0; border-left: 1px solid var(--line-soft); }
+  }
+</style>

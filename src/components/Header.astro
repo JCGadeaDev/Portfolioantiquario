@@ -1,0 +1,301 @@
+---
+import Avatar from './Avatar.astro';
+import Icon from './Icon.astro';
+import { content, routes, type Lang, type PageKey } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const t = content[lang];
+const to = routes[lang];
+---
+<header class="site-header" data-header>
+  <span class="progress" data-progress aria-hidden="true"></span>
+  <div class="bar container">
+    <a class="brand" href={to.home} aria-label={`${t.brand.names} — ${t.brand.role}`}>
+      <Avatar size={58} />
+      <span class="brand-text">
+        <span class="brand-name">{t.brand.names}</span>
+        <span class="brand-role">{t.brand.role}</span>
+      </span>
+    </a>
+
+    <nav class="primary" aria-label={t.ui.mainNav}>
+      <ul>
+        {t.nav.map((item) => (
+          <li><a href={to[item.page]} aria-current={item.page === page ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn--gold cta" href={to.contact}>{t.cta}</a>
+    </div>
+
+    <button
+      class="burger"
+      type="button"
+      data-menu-button
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label={t.ui.menuOpen}
+      data-label-open={t.ui.menuOpen}
+      data-label-close={t.ui.menuClose}
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <div class="menu" id="site-menu" data-menu inert>
+    <nav aria-label={t.ui.mainNav}>
+      <ul>
+        {t.nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a href={to[item.page]} aria-current={item.page === page ? 'page' : undefined} data-menu-link>
+              <span>{item.label}</span>
+              <Icon name="arrow-right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="menu-foot" style={`--i:${t.nav.length}`}>
+      <a class="btn btn--gold" href={to.contact} data-menu-link>{t.cta}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-card-base);
+    border-bottom: 1px solid var(--line-soft);
+    view-transition-name: site-header;
+  }
+  .progress {
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--header-h);
+  }
+
+  /* ---- Marca ---- */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--color-cream-strong);
+    text-decoration: none;
+    min-width: 0;
+  }
+  .brand:hover :global(.avatar) { border-color: var(--color-gold-bright); }
+  .brand :global(.avatar) { width: 58px; height: 58px; }
+  /* El nombre se encoge con la pantalla para no chocar con el botón del menú (desde 280 px) */
+  .brand-name { font-size: clamp(0.96rem, 0.3rem + 3.6vw, 1.3rem); }
+  @media (max-width: 479px) {
+    .bar { gap: 12px; }
+    .brand { gap: 12px; }
+    .brand :global(.avatar) { width: 52px; height: 52px; }
+  }
+  @media (max-width: 389px) {
+    .brand-role { display: none; }
+  }
+  @media (max-width: 359px) {
+    .brand :global(.avatar) { width: 48px; height: 48px; }
+  }
+  @media (max-width: 299px) {
+    .bar { gap: 10px; }
+    .brand { gap: 8px; }
+    .brand :global(.avatar) { width: 44px; height: 44px; }
+  }
+  @media (min-width: 1100px) {
+    .brand :global(.avatar) { width: 72px; height: 72px; }
+  }
+  .brand-text { display: grid; gap: 4px; min-width: 0; }
+  .brand-name {
+    font-family: var(--font-display);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .brand-role {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    white-space: nowrap;
+    line-height: 1;
+  }
+  /* Va después de la regla base: con el menú ya en pantalla, el rótulo se aprieta para no tocar el botón */
+  @media (max-width: 479px) {
+    .brand-role { letter-spacing: 0.06em; }
+  }
+
+  /* ---- Navegación escritorio (oculta en móvil) ---- */
+  .primary, .actions { display: none; }
+
+  .primary ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .primary a {
+    position: relative;
+    display: block;
+    padding: 10px 0;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-cream-strong);
+    text-decoration: none;
+    transition: color 0.3s var(--ease-out);
+  }
+  .primary a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px;
+    height: 1px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .primary a:hover,
+  .primary a[aria-current] { color: var(--color-gold-bright); }
+  .primary a:hover::after,
+  .primary a[aria-current]::after { transform: scaleX(1); }
+
+  .actions { align-items: center; gap: 24px; }
+  .cta {
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  /* ---- Botón hamburguesa ---- */
+  .burger {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--color-gold);
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
+  }
+  .burger:hover { border-color: var(--color-gold); background: var(--gold-wash); }
+  .burger span {
+    position: absolute;
+    left: 14px; right: 14px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.45s var(--ease-out), top 0.45s var(--ease-out);
+  }
+  .burger span:nth-child(1) { top: 19px; }
+  .burger span:nth-child(2) { top: 28px; }
+  .burger[aria-expanded="true"] span:nth-child(1) { top: 23.5px; transform: rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { top: 23.5px; transform: rotate(-45deg); }
+
+  /* ---- Menú móvil ---- */
+  .menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 12px var(--gutter) 40px;
+    overflow-y: auto;
+    background: var(--color-bg-deep);
+    visibility: hidden;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      opacity 0.35s var(--ease-out),
+      clip-path 0.65s var(--ease-out),
+      visibility 0s linear 0.65s;
+  }
+  .menu[data-open] {
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition-delay: 0s;
+  }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li, .menu-foot {
+    opacity: 0;
+    translate: 0 14px;
+    transition: opacity 0.5s var(--ease-out), translate 0.7s var(--ease-out);
+  }
+  .menu[data-open] li,
+  .menu[data-open] .menu-foot {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(0.12s + var(--i, 0) * 60ms);
+  }
+  .menu li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+    line-height: 1.1;
+    color: var(--color-cream-strong);
+    text-decoration: none;
+    transition: color 0.3s var(--ease-out);
+  }
+  .menu li a span { transition: transform 0.4s var(--ease-out); }
+  .menu li a :global(svg) { width: 24px; height: 24px; color: var(--color-gold); }
+  .menu li a:hover,
+  .menu li a[aria-current] { color: var(--color-gold-bright); }
+  .menu li a:hover span,
+  .menu li a[aria-current] span { transform: translateX(8px); }
+
+  .menu-foot { display: grid; gap: 20px; }
+  .menu-foot .btn { width: 100%; }
+
+  /* ---- Escritorio ---- */
+  @media (min-width: 1280px) {
+    .primary, .actions { display: flex; }
+    .burger, .menu { display: none; }
+    .bar { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; }
+    .primary { justify-content: center; }
+    .primary ul { gap: 18px; }
+    .actions { gap: 16px; }
+    .cta { padding: 0 20px; letter-spacing: 0.12em; }
+    .brand-role { display: none; }
+  }
+  @media (min-width: 1440px) {
+    .bar { gap: 28px; }
+    .brand-role { display: block; }
+    .brand-name { font-size: 1.45rem; }
+    .brand :global(.avatar) { width: 80px; height: 80px; }
+    .primary ul { gap: 26px; }
+    .actions { gap: 20px; }
+    .cta { padding: 0 24px; letter-spacing: 0.14em; }
+  }
+</style>

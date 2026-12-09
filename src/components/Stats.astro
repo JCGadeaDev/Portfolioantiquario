@@ -1,0 +1,73 @@
+---
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const stats = content[lang].stats;
+---
+<section class="stats" aria-label={content[lang].statsLabel}>
+  <ul class="container">
+    {stats.map((s, i) => (
+      <li data-reveal style={`--i:${i}`}>
+        <span
+          class:list={['value', 'display', s.italic && 'accent', s.value.length > 4 && 'value--long']}
+          data-count={s.count}
+        >{s.value}</span>
+        <span class="label caption">{s.label}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .stats {
+    border-block: 1px solid var(--line-soft);
+    background: linear-gradient(180deg, var(--color-card-base) 0%, var(--color-bg-deep) 100%);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+    margin-block: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 14px;
+    padding: 44px 16px;
+    text-align: center;
+  }
+  /* Filetes finos entre columnas */
+  li:nth-child(even) { border-left: 1px solid var(--line-soft); }
+  li:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+
+  .value {
+    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    line-height: 1;
+    color: var(--color-gold);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: 0;
+  }
+  /* Rangos como «XV–XX» no deben partirse ni desbordar la columna en móvil */
+  .value--long { white-space: nowrap; }
+  @media (max-width: 899px) {
+    .value--long { font-size: clamp(2.25rem, 1rem + 6vw, 4rem); line-height: 1.333; }
+  }
+  .caption {
+    max-width: 16ch;
+    color: var(--color-cream-soft);
+    letter-spacing: 0.18em;
+  }
+
+  @media (min-width: 900px) {
+    ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    li { padding: 64px 16px; }
+    li + li { border-left: 1px solid var(--line-soft); }
+    li:nth-child(n + 3) { border-top: 0; }
+    .caption { max-width: none; }
+  }
+</style>

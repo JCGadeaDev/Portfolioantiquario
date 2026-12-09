@@ -1,0 +1,88 @@
+---
+/** Trayectoria: título a la izquierda y entradas fechadas separadas por filetes. */
+interface Props {
+  id: string;
+  title: { before: string; accent: string; after: string };
+  items: { years: string; title: string; place: string; text: string[] }[];
+}
+const { id, title, items } = Astro.props;
+---
+<section class="timeline" aria-labelledby={id}>
+  <div class="container layout">
+    <h2 class="display h2 heading" id={id} data-reveal>
+      {title.before}<span class="accent">{title.accent}</span>{title.after}
+    </h2>
+    <div class="track">
+      <span class="rail" aria-hidden="true"><span></span></span>
+    <ol>
+      {items.map((item) => (
+        <li>
+          <p class="display years">{item.years}</p>
+          <div class="body">
+            <h3 class="display name">{item.title}</h3>
+            <p class="label place">{item.place}</p>
+            {item.text.map((p) => <p class="text">{p}</p>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline { padding-block: clamp(80px, 9vw, 144px) 0; }
+  .layout { display: grid; gap: 40px; align-items: start; }
+
+  /* Riel que avanza con la lectura y un punto por etapa */
+  .track { position: relative; padding-left: 22px; }
+  .rail { position: absolute; left: 2px; top: 0; bottom: 0; width: 1px; background: var(--line-soft); }
+  .rail span { display: block; width: 100%; height: 100%; background: var(--color-gold); transform-origin: top; }
+  li { position: relative; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: -23px; top: 52px;
+    width: 7px; height: 7px;
+    border: 1px solid var(--color-gold);
+    border-radius: 50%;
+    background: var(--color-gold);
+    transition: background-color 0.4s var(--ease-out), scale 0.4s var(--ease-out);
+  }
+  li:global(.is-pending)::before { background: var(--color-bg); scale: 0.8; }
+  li > * { transition: opacity 0.6s var(--ease-out), translate 0.8s var(--ease-out); }
+  li:global(.is-pending) > * { opacity: 0.45; translate: 14px 0; }
+
+  ol { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    gap: 16px;
+    padding-block: 40px;
+    border-top: 1px solid var(--line-soft);
+  }
+  li:first-child { border-top-color: var(--line); }
+
+  .years {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--color-gold);
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+  .body { display: grid; gap: 12px; }
+  .name { font-size: 1.75rem; line-height: 1.15; letter-spacing: 0; }
+  .place { color: var(--color-cream-soft); margin-bottom: 8px; }
+  .text { max-width: 65ch; }
+
+  @media (min-width: 700px) {
+    li { grid-template-columns: 12rem minmax(0, 1fr); gap: 32px; }
+  }
+  @media (min-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr); gap: 64px; }
+    .heading {
+      position: sticky;
+      top: calc(var(--header-h) + 40px);
+      font-size: clamp(2.5rem, 1.4rem + 2.4vw, 3.5rem);
+    }
+  }
+</style>

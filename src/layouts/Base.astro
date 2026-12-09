@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { content, site, type Lang, type PageKey } from '../i18n/content';
+import { structuredData } from '../i18n/seo';
+// Tipografías de la primera pantalla (solo el subconjunto latino): se piden junto al CSS
+// y no cuando el CSS ya está interpretado, así el texto aparece con su letra desde el principio.
+import gloock from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
+import cormorant from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import cormorantItalic from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2?url';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+const fonts = [gloock, cormorant, cormorantItalic, inter];
+
+interface Props {
+  lang?: Lang;
+  page?: PageKey;
+  title?: string;
+  description?: string;
+}
+
+const { lang = 'it', page = 'home' } = Astro.props;
+const meta = content[lang].meta[page];
+const { title = meta.title, description = meta.description } = Astro.props;
+const skip = content[lang].ui.skip;
+const locale = 'it_IT';
+// Las direcciones absolutas solo existen cuando hay dominio (astro.config.mjs).
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : undefined);
+const canonical = absolute(Astro.url.pathname);
+const shareImage = absolute('/og.jpg');
+const jsonLd = JSON.stringify(structuredData(lang, page, Astro.site)).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#560003" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.draft && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:site_name" content={site.name} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    {shareImage && <meta property="og:image:width" content="1200" />}
+    {shareImage && <meta property="og:image:height" content="630" />}
+    {shareImage && <meta property="og:image:alt" content={meta.title} />}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+    {Astro.site && <link rel="sitemap" href="/sitemap-index.xml" />}
+    <script type="application/ld+json" is:inline set:html={jsonLd}></script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <script is:inline>
+      // Oculta la apertura solo si va a animarse; si el script no llega a tiempo, se muestra sola.
+      // El límite es corto a propósito: mientras la portada está oculta no cuenta como pintada
+      // (LCP), así que una espera larga en una conexión lenta es lo que más penaliza al sitio.
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('anim');
+        setTimeout(function () { document.documentElement.classList.remove('anim'); }, 1200);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{skip}</a>
+    <slot />
+    <script>
+      import '../scripts/site.ts';
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

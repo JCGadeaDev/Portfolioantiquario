@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource/gloock';
+@import '@fontsource-variable/inter';
+
+@theme {
+  /* Paleta Boutique */
+  --color-bg:            #560003;
+  --color-bg-deep:       #330002;
+  --color-card-base:     #4D0003;
+  --color-card-top:      #6E0608;
+  --color-hero-mid:      #820A0A;
+  --color-hero-top:      #980F0F;
+
+  --color-gold:          #C9A961;
+  --color-gold-bright:   #E4C97A;
+  --color-cream:         #F0E8D4;
+  --color-cream-strong:  #F5F2E9;
+  --color-cream-soft:    #D4CBB5;
+
+  /* Tipografía */
+  --font-display: "Gloock", "Playfair Display", serif;
+  --font-serif:   "Cormorant Garamond Variable", Georgia, serif;
+  --font-sans:    "Inter Variable", system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tokens derivados de la paleta (sin colores nuevos)                  */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  --line:      color-mix(in oklab, var(--color-gold) 34%, transparent);
+  --line-soft: color-mix(in oklab, var(--color-gold) 18%, transparent);
+  --gold-wash: color-mix(in oklab, var(--color-gold) 12%, transparent);
+
+  --header-h: 76px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --maxw: 1296px;
+  --section-y: clamp(96px, 11vw, 176px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --fs-label: 0.875rem;                                   /* 14px */
+  --fs-body:  1.25rem;                                    /* 20px */
+  --fs-lead:  clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --fs-h2:    clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem);
+  --fs-h1:    clamp(3rem, 1.5rem + 5.9vw, 5.75rem);
+}
+
+@media (min-width: 1100px) {
+  :root { --header-h: 92px; }
+}
+@media (min-width: 1440px) {
+  :root { --header-h: 100px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  background: var(--color-bg-deep);
+  scrollbar-color: var(--color-gold) var(--color-bg-deep);
+  scrollbar-width: thin;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-cream);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Red de seguridad: un elemento que entra desplazado (GSAP) no debe crear scroll horizontal.
+     `clip` no crea contenedor de scroll, así que la cabecera pegajosa sigue funcionando. */
+  overflow-x: clip;
+}
+
+html.menu-open { overflow: hidden; }
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+
+img { display: block; max-width: 100%; }
+
+/* `max-width: none`: Tailwind genera su propia clase `container` con topes por tramos
+   (640, 768, 1024, 1280…) que estrechaba el contenido a saltos; el ancho lo decide solo esta regla. */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--maxw));
+  max-width: none;
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+  font: 500 var(--fs-label) / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-120%);
+  transition: transform 0.3s var(--ease-out);
+}
+.skip-link:focus { transform: translateY(0); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Type roles                                                          */
+/* ------------------------------------------------------------------ */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-cream-strong);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.display .accent,
+.accent {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.h2 { font-size: var(--fs-h2); }
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-gold);
+}
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+.eyebrow--center::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.lead {
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--color-cream-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 1px solid var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;                                    /* 14px */
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+.btn svg { width: 18px; height: 18px; flex: none; transition: transform 0.35s var(--ease-out); }
+.btn:hover svg { transform: translateX(4px); }
+.btn:active { transform: translateY(1px); }
+
+.btn--gold {
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+}
+.btn--gold:hover {
+  background: var(--color-gold-bright);
+  border-color: var(--color-gold-bright);
+}
+
+.btn--line {
+  background: transparent;
+  color: var(--color-gold);
+}
+.btn--line:hover {
+  background: var(--gold-wash);
+  border-color: var(--color-gold-bright);
+  color: var(--color-gold-bright);
+}
+
+/* ------------------------------------------------------------------ */
+/* Movimiento (la coreografía está en scripts/motion.ts)               */
+/* ------------------------------------------------------------------ */
+/* Apertura oculta solo mientras carga el script de animación */
+html.anim [data-intro] { opacity: 0; }
+
+/* Máscara de las líneas que suben: deja sitio a cursivas y descendentes */
+.split-line-mask {
+  padding: 0.08em 0.12em;
+  margin: -0.08em -0.12em;
+}
+
+/* Destello dorado sobre el filete superior de una fila (invisible en reposo) */
+[data-rule] { position: relative; }
+[data-rule]::after {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 1px;
+  background: var(--color-gold);
+  opacity: var(--rule-o, 0);
+  transform: scaleX(var(--rule, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Transición suave entre páginas (navegadores compatibles) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 0.22s ease both page-out; }
+  ::view-transition-new(root) { animation: 0.55s var(--ease-out) 0.08s both page-in; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

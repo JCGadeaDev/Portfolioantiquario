@@ -1,0 +1,116 @@
+---
+import Icon from './Icon.astro';
+import PageIntro from './PageIntro.astro';
+import ClosingCta from './ClosingCta.astro';
+import { content, routes, requestHref, serviceIcons, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang].services;
+---
+<PageIntro title={t.title} lead={t.lead} />
+
+<div class="container list">
+  {t.items.map((item, i) => (
+    <section class="service" aria-labelledby={`service-${i}`} data-reveal data-rule={i > 0 ? true : undefined}>
+      <div class="head">
+        <Icon name={serviceIcons[i]} class="glyph" />
+        <h2 class="display name" id={`service-${i}`}>{item.title}</h2>
+        <p class="lead">{item.text}</p>
+        <a class="btn btn--line" href={requestHref(lang, item.title)}>
+          {t.more}
+          <Icon name="arrow-right" />
+          <span class="sr-only"> — {item.title}</span>
+        </a>
+      </div>
+      <div class="detail">
+        <ul>
+          {item.points.map((point) => <li data-point>{point}</li>)}
+        </ul>
+        <p class="example">
+          <a href={routes[lang].engagements}>{t.exampleLabel}</a>: {item.example}
+        </p>
+      </div>
+    </section>
+  ))}
+</div>
+
+<section class="fields" aria-labelledby="fields-title">
+  <div class="container">
+    <h2 class="display h2" id="fields-title" data-reveal>
+      {t.fieldsTitle.before}<span class="accent">{t.fieldsTitle.accent}</span>{t.fieldsTitle.after}
+    </h2>
+    <p class="lead intro">{t.fieldsIntro}</p>
+    <ul data-reveal="fade">
+      {t.fields.map((field) => <li class="display">{field}</li>)}
+    </ul>
+    <p class="other"><span class="label">{t.otherLabel}</span> {t.other}</p>
+  </div>
+</section>
+
+<ClosingCta lang={lang} />
+
+<style>
+  .list { padding-block: clamp(32px, 4vw, 56px); }
+  .service {
+    display: grid;
+    gap: 40px;
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+  .service + .service { border-top: 1px solid var(--line-soft); }
+
+  .head { display: grid; gap: 20px; justify-items: start; align-content: start; }
+  .name { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; }
+  .head .lead { max-width: 28rem; }
+  .head .btn { margin-top: 12px; }
+  .head :global(.glyph) { width: 52px; height: 52px; stroke-width: 1; color: var(--color-gold); }
+
+  .detail ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .detail li {
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 1.375rem;
+    line-height: 1.4;
+    color: var(--color-cream-strong);
+  }
+  .example {
+    max-width: 60ch;
+    margin-top: 24px;
+    font-style: italic;
+    color: var(--color-cream-soft);
+  }
+  .example a { color: var(--color-gold); text-decoration: underline; }
+  .example a:hover { color: var(--color-gold-bright); }
+
+  /* ---- Ámbitos ---- */
+  .fields {
+    padding-block: clamp(80px, 9vw, 128px);
+    border-block: 1px solid var(--line-soft);
+    background: linear-gradient(180deg, var(--color-card-base) 0%, var(--color-bg-deep) 100%);
+  }
+  .fields .intro { max-width: 36rem; margin-top: 20px; }
+  .fields ul {
+    display: grid;
+    column-gap: 48px;
+    list-style: none;
+    margin: 48px 0 40px;
+    padding: 0;
+  }
+  .fields li {
+    padding-block: 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+  }
+  .other { max-width: 60ch; }
+  .other .label { display: block; margin-bottom: 8px; color: var(--color-gold); }
+
+  @media (min-width: 640px) {
+    .fields ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .service { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(56px, 7vw, 112px); }
+  }
+</style>

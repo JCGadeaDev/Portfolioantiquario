@@ -1,0 +1,41 @@
+---
+/** Cierre común de las páginas: pedir un parere. El CV se descarga desde Atelier y el pie. */
+import Icon from './Icon.astro';
+import { content, routes, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang].closing;
+const ui = content[lang].ui;
+---
+<section class="closing" aria-labelledby="closing-title">
+  <div class="container inner" data-reveal>
+    <h2 class="display h2" id="closing-title">
+      {t.title.before}<span class="accent">{t.title.accent}</span>{t.title.after}
+    </h2>
+    <p class="lead text">{t.text}</p>
+    <div class="buttons">
+      <a class="btn btn--gold" href={routes[lang].contact}>
+        {ui.request}
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing {
+    padding-block: clamp(80px, 9vw, 128px);
+    background: linear-gradient(180deg, var(--color-hero-mid) 0%, var(--color-bg) 82%);
+  }
+  .inner { display: grid; justify-items: center; gap: 24px; text-align: center; }
+  .text { max-width: 34rem; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 16px; }
+
+  @media (max-width: 519px) {
+    .buttons { align-self: stretch; justify-self: stretch; }
+    .buttons .btn { flex: 1 1 100%; }
+  }
+</style>
